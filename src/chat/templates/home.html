@@ -1,0 +1,24 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'css/home_style.css' %}">
+    <title>Home</title>
+</head>
+<body>
+    <div>
+        <h2>Chat</h2>
+    </div>
+    <div class="container">
+        <form id="post-form" method="post" action="checkview">
+            {% csrf_token %}
+            <input type="text" name="room_name" placeholder="Salon">
+            <input type="text" name="username" placeholder="Nom d'utilisateur">
+            <input type="submit" value="Entrer Salon">
+        </form>
+    </div>
+</body>
+</html>

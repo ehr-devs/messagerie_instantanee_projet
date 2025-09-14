@@ -1,0 +1,31 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'css/room_style.css' %}">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js" integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <title>Room</title>
+</head>
+<body>
+    <h2 class="title">{{ room_details.name }} - Groupe <a class="link" href="{% url 'home' %}">Changer Groupe</a></h2>
+    <div id="display">
+        <p>Aucun message présent</p>
+    </div>
+    <div class="container">
+        <form id="post-form">
+            {% csrf_token %}
+            <input type="hidden" name="username" id="username" value="{{ username }}">
+            <input type="hidden" name="room_id" id="room_id" value="{{ room_details.id }}">
+            <input type="text" name="message" id="message" width="100px">
+            <input type="submit" value="Envoyer">
+        </form>
+    </div>
+
+    <script> const room = '{{ room }}'; </script>
+    <script src="{% static 'js/message_update.js' %}"></script>
+    <script src="{% static 'js/message_display.js' %}"></script>
+</body>
+</html>
